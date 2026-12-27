@@ -1,164 +1,531 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charSet="utf-8"/>
-        <meta name="viewport" content="width=device-width, initial-scale=1"/>
-        <link rel="preload" href="https://example.com/assets/fonts/sans-regular.woff2" as="font" crossorigin="" type="font/woff2"/>
-        <link rel="stylesheet" href="https://example.com/assets/css/base.css"/>
-        <link rel="stylesheet" href="https://example.com/assets/css/layout.css"/>
-        <link rel="preconnect" href="https://fonts.googleapis.com"/>
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
-        <link rel="preconnect" href="https://api.fontshare.com" crossorigin="anonymous"/>
-        <title>Sign In | Storefront</title>
-        <meta name="description" content="Sign in to your account to manage orders, wishlists, and rewards."/>
-        <link rel="icon" href="https://example.com/assets/favicon.ico" type="image/x-icon" sizes="32x32"/>
-        <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&amp;display=swap" media="print"/>
-        <script>
-            (function() {
-                var link = document.querySelector('link[href*="fontshare"]');
-                if (link)
-                    link.media = 'all';
-            }
-            )();
-        </script>
-    </head>
-    <body class="min-h-screen w-full max-w-full">
-        <nav class="w-screen sticky top-0 bg-white z-[50] isolate h-[122px] [@media(min-width:1050px)]:h-[152px]">
-            <div class="w-full h-[41px] bg-black text-[#D4AF37]" style="background-color:#6E0B14">
-                <div class="max-w-[1440px] flex items-center h-full w-full mx-auto px-[4%]">
-                    <a class="" href="#">
-                        <span class="font-normal flex items-center py-2 text-sm hover:text-white transition-opacity duration-500 ease-in-out [@media(max-width:1050px)]:mx-auto opacity-100">Member perks &amp; fast delivery</span>
-                    </a>
-                    <div class="flex items-center gap-6 ml-auto">
-                        <button type="button" class="flex w-full text-sm items-center space-x-2">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-gift text-[#D4AF37] hover:text-white" id="gift">
-                                <rect x="3" y="8" width="18" height="4" rx="1"></rect>
-                                <path d="M12 8v13"></path>
-                                <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path>
-                                <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"></path>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign In | Storefront</title>
+    <meta name="description" content="Sign in to your account to manage orders, wishlists, and rewards.">
+    <style>
+        /* Self-contained baseline styles so the page renders without external CSS/font files */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            width: 100%;
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: #222222;
+            background-color: #ffffff;
+            -webkit-font-smoothing: antialiased;
+        }
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+        button, input {
+            font-family: inherit;
+        }
+        button {
+            cursor: pointer;
+            border: 0;
+            background: transparent;
+        }
+
+        /* Layout & Utility Classes (matching the original markup) */
+        .sticky { position: sticky; }
+        .top-0 { top: 0; }
+        .relative { position: relative; }
+        .absolute { position: absolute; }
+        .inset-y-0 { top: 0; bottom: 0; }
+        .right-3 { right: 0.75rem; }
+        .z-\[50\] { z-index: 50; }
+        .isolate { isolation: isolate; }
+
+        .w-screen { width: 100vw; }
+        .w-full { width: 100%; }
+        .max-w-full { max-width: 100%; }
+        .max-w-\[1440px\] { max-width: 1440px; }
+        .max-w-\[480px\] { max-width: 480px; }
+        .max-w-\[430px\] { max-width: 430px; }
+        .max-w-\[429px\] { max-width: 429px; }
+        .max-w-\[406px\] { max-width: 406px; }
+        .max-w-\[401px\] { max-width: 401px; }
+        .max-w-\[330px\] { max-width: 330px; }
+        .max-w-\[249px\] { max-width: 249px; }
+        .max-w-\[228px\] { max-width: 228px; }
+        .max-w-\[208px\] { max-width: 208px; }
+        .max-w-\[153px\] { max-width: 153px; }
+        .w-max { width: max-content; }
+        .min-w-\[50px\] { min-width: 50px; }
+        .min-w-\[35px\] { min-width: 35px; }
+        .max-w-\[35px\] { max-width: 35px; }
+
+        .h-full { height: 100%; }
+        .h-10 { height: 2.5rem; }
+        .h-11 { height: 2.75rem; }
+        .h-\[122px\] { height: 122px; }
+        .h-\[41px\] { height: 41px; }
+        .h-\[52px\] { height: 52px; }
+        .h-\[66px\] { height: 66px; }
+        .h-\[34px\] { height: 34px; }
+        .h-\[35px\] { height: 35px; }
+        .h-\[43px\] { height: 43px; }
+        .h-\[20px\] { height: 20px; }
+        .w-\[20px\] { width: 20px; }
+        .h-\[1px\] { height: 1px; }
+        .max-h-\[32px\] { max-height: 32px; }
+        .max-h-\[400px\] { max-height: 400px; }
+
+        .mx-auto { margin-left: auto; margin-right: auto; }
+        .ml-auto { margin-left: auto; }
+        .mr-auto { margin-right: auto; }
+        .mt-auto { margin-top: auto; }
+        .mt-3 { margin-top: 0.75rem; }
+        .mt-4 { margin-top: 1rem; }
+        .mt-6 { margin-top: 1.5rem; }
+        .mt-12 { margin-top: 3rem; }
+        .mb-1 { margin-bottom: 0.25rem; }
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mb-5 { margin-bottom: 1.25rem; }
+        .mb-\[14px\] { margin-bottom: 14px; }
+        .mb-\[60px\] { margin-bottom: 60px; }
+        .my-2 { margin-top: 0.5rem; margin-bottom: 0.5rem; }
+        .mx-0 { margin-left: 0; margin-right: 0; }
+        .-translate-x-2 { transform: translateX(-0.5rem); }
+
+        .p-0 { padding: 0; }
+        .p-2 { padding: 0.5rem; }
+        .p-4 { padding: 1rem; }
+        .p-6 { padding: 1.5rem; }
+        .px-0 { padding-left: 0; padding-right: 0; }
+        .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+        .px-4 { padding-left: 1rem; padding-right: 1rem; }
+        .px-\[4\%\] { padding-left: 4%; padding-right: 4%; }
+        .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+        .py-\[60px\] { padding-top: 60px; padding-bottom: 60px; }
+
+        .flex { display: flex; }
+        .inline-flex { display: inline-flex; }
+        .hidden { display: none; }
+        .block { display: block; }
+        .flex-col { flex-direction: column; }
+        .flex-wrap { flex-wrap: wrap; }
+        .items-center { align-items: center; }
+        .items-start { align-items: flex-start; }
+        .justify-center { justify-content: center; }
+        .justify-between { justify-content: space-between; }
+        .gap-1 { gap: 0.25rem; }
+        .gap-2 { gap: 0.5rem; }
+        .gap-3 { gap: 0.75rem; }
+        .gap-4 { gap: 1rem; }
+        .gap-5 { gap: 1.25rem; }
+        .gap-6 { gap: 1.5rem; }
+        .space-x-2 > * + * { margin-left: 0.5rem; }
+        .shrink-0 { flex-shrink: 0; }
+        .whitespace-nowrap { white-space: nowrap; }
+        .overflow-y-auto { overflow-y: auto; }
+
+        .bg-white { background-color: #ffffff; }
+        .bg-black { background-color: #000000; }
+        .bg-\[\#FCFCFC\] { background-color: #fcfcfc; }
+        .bg-\[\#F5F5F5\] { background-color: #f5f5f5; }
+        .bg-\[\#E6E6E6\] { background-color: #e6e6e6; }
+        .bg-background { background-color: #ffffff; }
+        .bg-primary { background-color: #111111; }
+
+        .text-white { color: #ffffff; }
+        .text-black { color: #000000; }
+        .text-inherit { color: inherit; }
+        .text-gray-500 { color: #6b7280; }
+        .text-\[\#D4AF37\] { color: #d4af37; }
+        .text-\[\#E02629\] { color: #e02629; }
+        .text-\[\#222222\] { color: #222222; }
+        .text-\[\#1A1A1A\] { color: #1a1a1a; }
+        .text-\[\#6C6C6C\] { color: #6c6c6c; }
+        .text-primary-foreground { color: #ffffff; }
+
+        .text-xs { font-size: 0.75rem; line-height: 1rem; }
+        .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+        .text-base { font-size: 1rem; line-height: 1.5rem; }
+        .text-\[18px\] { font-size: 18px; }
+        .font-normal { font-weight: 400; }
+        .font-medium { font-weight: 500; }
+        .font-semibold { font-weight: 600; }
+        .uppercase { text-transform: uppercase; }
+        .text-center { text-align: center; }
+        .leading-none { line-height: 1; }
+        .leading-6 { line-height: 1.5rem; }
+        .leading-7 { line-height: 1.75rem; }
+        .underline { text-decoration: underline; }
+        .underline-offset-2 { text-underline-offset: 2px; }
+
+        .border { border: 1px solid #e5e7eb; }
+        .border-b { border-bottom: 1px solid #e5e7eb; }
+        .border-gray-300 { border-color: #d1d5db; }
+        .border-\[\#E6E6E6\] { border-color: #e6e6e6; }
+        .border-\[\#6C6C6C\] { border-color: #6c6c6c; }
+        .border-\[\#D5D5D5\] { border-color: #d5d5d5; }
+        .border-\[\#5A5A5A\] { border-color: #5a5a5a; }
+        .border-none { border: 0; }
+        .outline-none { outline: none; }
+        .rounded-none { border-radius: 0; }
+        .rounded-md { border-radius: 0.375rem; }
+        .rounded-\[6px\] { border-radius: 6px; }
+        .shadow-sm { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
+
+        .hover\:text-white:hover { color: #ffffff; }
+        .hover\:text-\[\#D4AF37\]:hover { color: #d4af37; }
+        .hover\:underline:hover { text-decoration: underline; }
+        .hover\:shadow-lg:hover { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+        .hover\:shadow-md:hover { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
+        .transition-colors { transition: color 150ms ease; }
+        .transition-transform { transition: transform 150ms ease; }
+        .transition-opacity { transition: opacity 500ms ease-in-out; }
+        .transition-all { transition: all 200ms ease-out; }
+
+        .brand-mark {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            padding: 0 10px;
+            border: 1px solid #222222;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #222222;
+        }
+        .payment-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+        .payment-pill {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 8px;
+            border: 1px solid #d5d5d5;
+            background: #ffffff;
+            color: #333333;
+        }
+        .status-note {
+            margin-top: 12px;
+            font-size: 13px;
+            color: #444444;
+            text-align: center;
+            min-height: 18px;
+        }
+        .checkbox-box[aria-checked="true"] {
+            border-color: #222222;
+            background-color: #222222;
+            color: #ffffff;
+        }
+
+        @media (min-width: 768px) {
+            .md\:mt-0 { margin-top: 0; }
+            .md\:mb-\[60px\] { margin-bottom: 60px; }
+            .md\:text-\[24px\] { font-size: 24px; }
+            .md\:text-base { font-size: 1rem; }
+            .md\:leading-9 { line-height: 2.25rem; }
+            .md\:min-w-\[330px\] { min-width: 330px; }
+            .md\:flex { display: flex; }
+            .md\:flex-row { flex-direction: row; }
+            .md\:max-w-\[330px\] { max-width: 330px; }
+        }
+
+        @media (min-width: 1050px) {
+            .desktop-only { display: flex; }
+            .mobile-only { display: none; }
+            .nav-shell { height: 152px; }
+        }
+        @media (max-width: 1049px) {
+            .desktop-only { display: none; }
+            .mobile-only { display: block; }
+            .nav-shell { height: 122px; }
+            .topbar-caption { margin-left: auto; margin-right: auto; }
+            .topbar-phone { display: none; }
+        }
+    </style>
+</head>
+<body class="min-h-screen w-full max-w-full">
+    <nav class="w-screen sticky top-0 bg-white z-[50] isolate nav-shell">
+        <div class="w-full h-[41px] bg-black text-[#D4AF37]" style="background-color:#6E0B14">
+            <div class="max-w-[1440px] flex items-center h-full w-full mx-auto px-[4%]">
+                <a href="#top">
+                    <span class="font-normal flex items-center py-2 text-sm hover:text-white transition-opacity topbar-caption">Member perks &amp; fast delivery</span>
+                </a>
+                <div class="flex items-center gap-6 ml-auto">
+                    <button type="button" class="flex w-full text-sm items-center space-x-2" data-action="rewards">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[#D4AF37] hover:text-white">
+                            <rect x="3" y="8" width="18" height="4" rx="1"></rect>
+                            <path d="M12 8v13"></path>
+                            <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path>
+                            <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"></path>
+                        </svg>
+                        <span class="w-max text-sm font-medium underline underline-offset-2 hover:text-white">Reward Points: 0</span>
+                    </button>
+                    <button type="button" class="flex w-full text-sm items-center space-x-2 topbar-phone" data-action="contact">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[#D4AF37] hover:text-white">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                        </svg>
+                        <span class="w-max text-sm font-medium underline underline-offset-2 hover:text-white">Contact us</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="mobile-only">
+            <div class="w-full h-[52px] border-b">
+                <div class="max-w-[1440px] h-full w-full mx-auto px-[4%] flex items-center justify-between">
+                    <div class="relative" style="width:60px;height:30px">
+                        <a href="#top" class="brand-mark">STORE</a>
+                    </div>
+                    <div class="flex items-center gap-5">
+                        <button aria-label="Search" type="button" class="flex items-center" data-action="search-focus">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-black">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.3-4.3"></path>
                             </svg>
-                            <div style="font-size:inherit" class="w-max text-inherit peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm font-medium underline underline-offset-2 hover:text-white">Reward Points: </div>
                         </button>
-                        <button type="button" class="flex w-full text-sm items-center space-x-2 [@media(max-width:1050px)]:hidden">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone text-[#D4AF37] hover:text-white" id="phone">
-                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                        <button aria-label="Sign in or register" type="button" class="flex items-center" data-action="focus-email">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-black">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <circle cx="12" cy="10" r="3"></circle>
+                                <path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"></path>
                             </svg>
-                            <div style="font-size:inherit" class="w-max text-inherit peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm font-medium underline underline-offset-2 hover:text-white">Contact us</div>
+                        </button>
+                        <button aria-label="Wishlist" type="button" class="flex items-center" data-action="wishlist">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-black">
+                                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+                            </svg>
+                        </button>
+                        <button type="button" aria-label="Open menu" data-action="menu">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="4" x2="20" y1="12" y2="12"></line>
+                                <line x1="4" x2="20" y1="6" y2="6"></line>
+                                <line x1="4" x2="20" y1="18" y2="18"></line>
+                            </svg>
                         </button>
                     </div>
                 </div>
             </div>
-            <div class="[@media(min-width:1050px)]:hidden">
-                <div class="w-full h-[52px] border-b">
-                    <div class="max-w-[1440px] h-full w-full mx-auto px-[4%] flex items-center justify-between">
-                        <div class="relative" style="width:60px;height:30px">
-                            <a href="https://example.com/">
-                                <img alt="Brand logo" loading="lazy" width="60" height="30" decoding="async" class="w-[60px] h-[30px]" src="https://example.com/assets/logo.png"/>
-                            </a>
+        </div>
+
+        <div class="desktop-only">
+            <div class="w-full h-[66px] border-b">
+                <div class="max-w-[1440px] flex items-center h-full w-full mx-auto px-[4%] gap-6">
+                    <div class="relative" style="width:80px;height:40px">
+                        <a href="#top" class="brand-mark">STORE</a>
+                    </div>
+                    <div class="flex items-center gap-6">
+                        <a class="uppercase text-xs font-medium hover:text-[#D4AF37] whitespace-nowrap" href="#footer">track order</a>
+                        <a class="uppercase text-xs font-medium hover:text-[#D4AF37] whitespace-nowrap" href="#footer">book an event</a>
+                        <a class="uppercase text-xs font-medium hover:text-[#D4AF37] whitespace-nowrap" href="#footer">blog</a>
+                        <a class="uppercase text-xs font-medium hover:text-[#D4AF37] whitespace-nowrap" href="#footer">news</a>
+                        <div class="relative">
+                            <button type="button" aria-expanded="false" class="uppercase flex items-center gap-1 text-xs font-medium text-[#E02629] bg-transparent px-0 whitespace-nowrap" data-action="seasonal">
+                                seasonal
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform">
+                                    <path d="m6 9 6 6 6-6"></path>
+                                </svg>
+                            </button>
                         </div>
-                        <div class="flex items-center gap-5">
-                            <button aria-label="Search" type="button" class="flex w-full items-center space-x-2 text-xs">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search text-black">
+                    </div>
+                    <div class="flex items-center gap-6 ml-auto">
+                        <form class="flex h-[34px] relative border border-[#6C6C6C] items-center w-full md:min-w-[330px] max-w-[401px]" onsubmit="event.preventDefault(); document.getElementById('status-note').textContent = 'Local preview: search is offline.';">
+                            <div class="relative w-full">
+                                <input id="search-input" type="search" class="flex h-10 w-full rounded-md bg-background px-3 py-2 text-base font-normal border-none outline-none max-h-[32px] text-xs" placeholder="SEARCH CATALOG" value="">
+                            </div>
+                            <button class="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium bg-primary text-primary-foreground h-[35px] min-w-[35px] max-w-[35px] p-0 rounded-none mx-0" type="submit" aria-label="Submit search">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <circle cx="11" cy="11" r="8"></circle>
                                     <path d="m21 21-4.3-4.3"></path>
                                 </svg>
                             </button>
-                            <button aria-label="Sign in or register" type="button" class="flex w-full items-center space-x-2 text-xs">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-user text-black">
-                                    <circle cx="12" cy="12" r="10"></circle>
-                                    <circle cx="12" cy="10" r="3"></circle>
-                                    <path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"></path>
-                                </svg>
-                            </button>
-                            <button aria-label="Wishlist" type="button" class="flex w-full text-sm items-center space-x-2">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart text-black">
-                                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
-                                </svg>
-                            </button>
-                            <div class="relative"></div>
-                            <button type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Open menu">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu [@media(min-width:1050px)]:hidden" aria-hidden="true">
-                                    <line x1="4" x2="20" y1="12" y2="12"></line>
-                                    <line x1="4" x2="20" y1="6" y2="6"></line>
-                                    <line x1="4" x2="20" y1="18" y2="18"></line>
-                                </svg>
-                            </button>
-                        </div>
+                        </form>
+                        <button type="button" class="flex w-full items-center space-x-2 text-xs" data-action="focus-email">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-black">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <circle cx="12" cy="10" r="3"></circle>
+                                <path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"></path>
+                            </svg>
+                            <span class="w-max font-medium leading-none hover:text-[#D4AF37]">SIGN IN / REGISTER</span>
+                        </button>
+                        <button aria-label="Wishlist" type="button" class="flex text-sm items-center w-max" data-action="wishlist">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-black">
+                                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+                            </svg>
+                        </button>
+                        <button type="button" class="p-2" aria-label="Cart" data-action="cart">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="8" cy="21" r="1"></circle>
+                                <circle cx="19" cy="21" r="1"></circle>
+                                <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
+                            </svg>
+                        </button>
                     </div>
                 </div>
             </div>
-            <div class="[@media(max-width:1050px)]:hidden">
-                <div class="w-full h-[66px] border-b">
-                    <div class="max-w-[1440px] flex items-center h-full w-full mx-auto px-[4%] gap-6">
-                        <div class="relative" style="width:80px;height:40px">
-                            <a href="https://example.com/">
-                                <img alt="Brand logo" loading="lazy" width="80" height="40" decoding="async" class="w-[80px] h-[40px]" src="https://example.com/assets/logo.png"/>
-                            </a>
-                        </div>
-                        <div class="flex items-center gap-6">
-                            <a class="uppercase flex-col relative flex text-xs font-medium hover:text-[#D4AF37] whitespace-nowrap" href="https://example.com/track-order">track order</a>
-                            <a class="uppercase flex-col relative flex text-xs font-medium hover:text-[#D4AF37] whitespace-nowrap" href="https://example.com/events">book an event</a>
-                            <a class="uppercase flex-col relative flex text-xs font-medium hover:text-[#D4AF37] whitespace-nowrap" href="https://example.com/blog">blog</a>
-                            <a class="uppercase flex-col relative flex text-xs font-medium hover:text-[#D4AF37] whitespace-nowrap" href="https://example.com/news">news</a>
-                            <div class="relative flex-col">
-                                <button type="button" aria-expanded="false" class="uppercase flex items-center gap-1 text-xs font-medium text-[#E02629] bg-transparent px-0 whitespace-nowrap">
-                                    seasonal
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down transition-transform">
-                                        <path d="m6 9 6 6 6-6"></path>
-                                    </svg>
-                                </button>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-6 ml-auto">
-                            <form class="flex h-[34px] relative border border-[#6C6C6C] items-center w-full md:min-w-[330px] max-w-[401px]">
-                                <div class="relative w-full">
-                                    <input type="search" class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 ring-offset-background file:border-0 file:bg-transparent file:text-base file:font-medium placeholder:text-muted-foreground focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 font-normal border-none outline-none max-h-[32px] text-xs" placeholder="SEARCH CATALOG" value=""/>
-                                </div>
-                                <div class="w-full absolute top-[110%] right-0 focus:border-none max-h-[400px] p-4 border-none overflow-y-auto flex-col gap-3 max-w-[429px] bg-white hidden"></div>
-                                <button class="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium ring-offset-background transition-all duration-200 ease-out transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:border-[2px] border-gray-300 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 bg-primary text-primary-foreground hover:shadow-lg hover:opacity-[90] h-[35px] min-w-[35px] max-w-[35px] p-0 rounded-none mx-0" type="submit">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search">
-                                        <circle cx="11" cy="11" r="8"></circle>
-                                        <path d="m21 21-4.3-4.3"></path>
-                                    </svg>
-                                </button>
-                            </form>
-                            <button type="button" class="flex w-full items-center space-x-2 text-xs">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-user text-black" id="user">
-                                    <circle cx="12" cy="12" r="10"></circle>
-                                    <circle cx="12" cy="10" r="3"></circle>
-                                    <path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"></path>
-                                </svg>
-                                <div style="font-size:inherit" class="w-max text-inherit font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 hover:text-[#D4AF37]">SIGN IN/ REGISTER</div>
-                            </button>
-                            <button aria-label="Wishlist" type="button" class="flex text-sm items-center space-x-2 w-max">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart text-black">
-                                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
-                                </svg>
-                            </button>
-                            <div class="relative">
-                                <button type="button" class="p-2">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <circle cx="8" cy="21" r="1"></circle>
-                                        <circle cx="19" cy="21" r="1"></circle>
-                                        <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
-                                    </svg>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
+        </div>
+    </nav>
+
+    <main id="top" class="md:mt-0 mt-12 mb-[60px]">
+        <div class="w-full flex flex-col items-center justify-center p-6 md:mb-[60px] bg-[#FCFCFC] max-w-[480px] mx-auto">
+            <div class="w-full flex flex-col items-center">
+                <h1 class="md:text-[24px] text-[18px] font-semibold text-[#222222] max-w-[249px] md:max-w-[330px] text-center leading-7 md:leading-9">SIGN IN TO YOUR ACCOUNT</h1>
+                <div class="flex items-center gap-1 justify-center mt-3">
+                    <span class="font-normal">Don't have an account?</span>
+                    <a class="font-medium underline" href="#signup-note" onclick="event.preventDefault(); document.getElementById('status-note').textContent = 'Static template: wire registration to your auth endpoint.';">Sign up</a>
                 </div>
-            </div>
-            <div class="[@media(min-width:1050px)]:hidden"></div>
-        </nav>
-        <div class="md:mt-0 mt-12 mb-[60px]">
-            <div class="w-full flex flex-col items-center justify-center p-6 md:mb-[60px] bg-[#FCFCFC] max-w-[480px] mx-auto">
-                <div class="w-full flex flex-col items-center">
-                    <h1 class="md:text-[24px] text-[18px] font-semibold text-[#222222] max-w-[249px] md:max-w-[330px] text-center leading-7 md:leading-9">SIGN IN TO YOUR ACCOUNT</h1>
-                    <div class="flex items-center gap-1 justify-center mt-3">
-                        <span class="font-normal">Don’t have an account? </span>
-                        <a class="font-medium" href="https://example.com/signup">Sign up</a>
+
+                <button class="inline-flex min-w-[50px] items-center justify-center whitespace-nowrap text-sm font-medium hover:shadow-lg px-4 py-2 h-11 gap-3 max-w-[430px] text-black w-full rounded-none bg-white border border-[#E6E6E6] mt-6" type="button" data-provider="Apple">
+                    Sign in with Apple
+                </button>
+                <button class="inline-flex min-w-[50px] items-center justify-center whitespace-nowrap text-sm font-medium hover:shadow-md px-4 py-2 h-11 gap-3 mt-4 max-w-[430px] w-full rounded-none bg-white border border-[#E6E6E6]" type="button" data-provider="Google">
+                    Sign in with Google
+                </button>
+
+                <div class="flex items-center justify-center gap-1 max-w-[430px] w-full mt-6">
+                    <span class="h-[1px] bg-[#E6E6E6] w-full"></span>
+                    <span class="text-xs font-semibold text-[#6C6C6C]">OR</span>
+                    <span class="h-[1px] bg-[#E6E6E6] w-full"></span>
+                </div>
+
+                <form id="login-form" class="max-w-[430px] w-full flex flex-col mt-6" novalidate>
+                    <label for="email" class="mb-5">
+                        <span class="font-normal text-sm mb-1 block text-[#1A1A1A]">Email / Phone number</span>
+                        <div class="relative w-full">
+                            <input class="flex bg-background px-3 py-2 text-base font-normal h-[43px] border border-[#D5D5D5] rounded-none w-full" id="email" name="username" type="text" autocomplete="username">
+                        </div>
+                    </label>
+
+                    <label for="password" class="mb-[14px]">
+                        <span class="font-normal text-sm mb-1 block text-[#1A1A1A]">Password</span>
+                        <div class="relative w-full">
+                            <input type="password" class="flex bg-background px-3 py-2 text-base font-normal h-[43px] border border-[#D5D5D5] rounded-none w-full" id="password" name="password" autocomplete="current-password">
+                            <button type="button" id="toggle-password" class="absolute inset-y-0 right-3 flex items-center text-sm text-gray-500">
+                                <span class="text-black text-sm underline underline-offset-2">Show</span>
+                            </button>
+                        </div>
+                    </label>
+
+                    <div class="flex items-center w-full justify-between">
+                        <label class="flex items-center gap-2" for="keep-signed-in">
+                            <button type="button" role="checkbox" aria-checked="false" class="checkbox-box shrink-0 border border-[#5A5A5A] bg-white shadow-sm h-[20px] w-[20px] rounded-[6px]" id="keep-signed-in"></button>
+                            <span class="md:text-base text-sm font-medium text-[#222222]">Keep me signed in</span>
+                        </label>
+                        <a class="md:text-base text-sm font-medium text-[#222222] underline" href="#reset-note" onclick="event.preventDefault(); document.getElementById('status-note').textContent = 'Static template: wire password reset to your auth flow.';">Forgot Password?</a>
                     </div>
-                    <button class="inline-flex min-w-[50px] items-center justify-center whitespace-nowrap text-sm font-medium ring-offset-background transition-all duration-200 ease-out transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:border-[2px] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 hover:shadow-lg hover:opacity-[90] px-4 py-2 h-11 gap-3 max-w-[430px] text-black w-full rounded-none bg-white border border-[#E6E6E6] mt-6" type="button">
-                        <img alt="apple icon" loading="lazy" width="18" height="18" decoding="async" src="https://example.com/assets/icons/apple.svg"/>Sign in with Apple
+
+                    <button type="submit" class="inline-flex min-w-[50px] items-center justify-center whitespace-nowrap text-sm font-medium bg-primary text-primary-foreground hover:shadow-lg px-4 py-2 h-11 rounded-none mt-6">
+                        Sign In
                     </button>
-                    <button class="inline-flex min-w-[50px] items-center justify-center whitespace-nowrap text-sm font-medium ring-offset-background transition-all duration-200 ease-out transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:border-[2px] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 hover:text-accent-foreground hover:shadow-md hover:opacity-[90] px-4 py-2 h-11 gap-3 mt-4 max-w-[4
+                    <p id="status-note" class="status-note" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer id="footer" class="w-full bg-[#F5F5F5] py-[60px] hidden md:flex">
+        <div class="max-w-[1440px] h-full w-full mx-auto px-[4%] flex gap-6 justify-between items-start flex-wrap md:flex-row flex-col">
+            <div class="flex flex-col gap-4 max-w-[153px]">
+                <h2 class="font-medium text-sm">Company</h2>
+                <a class="text-sm font-normal hover:underline hover:text-[#D4AF37]" href="#top">Shop</a>
+                <a class="text-sm font-normal hover:underline hover:text-[#D4AF37]" href="#top">Track order</a>
+                <a class="text-sm font-normal hover:underline hover:text-[#D4AF37]" href="#top">Event</a>
+                <a class="text-sm font-normal hover:underline hover:text-[#D4AF37]" href="#top">About us</a>
+                <a class="text-sm font-normal hover:underline hover:text-[#D4AF37]" href="#top">Contact</a>
+                <a class="text-sm font-normal hover:underline hover:text-[#D4AF37]" href="#top">FAQ</a>
+                <a class="text-sm font-normal hover:underline hover:text-[#D4AF37]" href="#top">Privacy Policy</a>
+                <a class="text-sm font-normal hover:underline hover:text-[#D4AF37]" href="#top">Terms &amp; conditions</a>
+                <a class="text-sm font-normal hover:underline hover:text-[#D4AF37]" href="#top">License agreement</a>
+            </div>
+            <div class="flex flex-col gap-4 max-w-[208px]">
+                <h2 class="font-medium text-sm">Connect with us</h2>
+                <div class="flex items-center gap-2 w-full">
+                    <span class="text-sm font-semibold">Email:</span>
+                    <span class="text-sm font-normal">support@example.invalid</span>
+                </div>
+                <div class="flex items-center gap-2 w-full">
+                    <span class="text-sm font-semibold">Phone:</span>
+                    <span class="text-sm font-normal">000-000-0000</span>
+                </div>
+                <div class="mt-auto">
+                    <h2 class="font-medium mb-2 text-sm">Store Address</h2>
+                    <p class="font-normal leading-6 text-sm">100 Commerce Way, Suite 200, Metro City</p>
+                </div>
+            </div>
+            <div class="flex flex-col gap-4 max-w-[228px]">
+                <h2 class="font-medium text-sm">Opening hours</h2>
+                <span class="font-normal text-sm">Monday - Wednesday: 10AM - 9PM</span>
+                <span class="font-normal text-sm">Thursday - Saturday: 10AM - 12AM</span>
+                <span class="font-normal text-sm">Sunday: 3PM - 12AM</span>
+                <div class="payment-strip" aria-label="Supported payment methods">
+                    <span class="payment-pill">Card</span>
+                    <span class="payment-pill">Transfer</span>
+                    <span class="payment-pill">Wallet</span>
+                </div>
+            </div>
+            <div class="flex flex-col gap-4 max-w-[406px]">
+                <h2 class="font-medium text-sm">Subscribe</h2>
+                <p class="text-sm font-normal">Subscribe to our updates and get exclusive access to deals, events and new products!</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const statusEl = document.getElementById("status-note");
+            const passwordInput = document.getElementById("password");
+            const toggleBtn = document.getElementById("toggle-password");
+            const checkboxBtn = document.getElementById("keep-signed-in");
+            const form = document.getElementById("login-form");
+
+            toggleBtn.addEventListener("click", function () {
+                const isHidden = passwordInput.type === "password";
+                passwordInput.type = isHidden ? "text" : "password";
+                toggleBtn.querySelector("span").textContent = isHidden ? "Hide" : "Show";
+            });
+
+            checkboxBtn.addEventListener("click", function () {
+                const checked = checkboxBtn.getAttribute("aria-checked") === "true";
+                checkboxBtn.setAttribute("aria-checked", String(!checked));
+            });
+
+            document.querySelectorAll("[data-provider]").forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    statusEl.textContent = "Local preview: " + btn.dataset.provider + " OAuth is disabled in static mode.";
+                });
+            });
+
+            document.querySelectorAll("[data-action]").forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    const action = btn.dataset.action;
+                    if (action === "focus-email") {
+                        document.getElementById("email").focus();
+                    } else if (action === "search-focus") {
+                        const search = document.getElementById("search-input");
+                        if (search) search.focus();
+                    } else {
+                        statusEl.textContent = "Local preview: '" + action + "' action is not wired to a backend.";
+                    }
+                });
+            });
+
+            form.addEventListener("submit", function (event) {
+                event.preventDefault();
+                const username = document.getElementById("email").value.trim();
+                if (!username) {
+                    statusEl.textContent = "Enter an email or phone number to test the form locally.";
+                    return;
+                }
+                statusEl.textContent = "Local preview only: no credentials were transmitted.";
+            });
+        })();
+    </script>
+</body>
+</html>
